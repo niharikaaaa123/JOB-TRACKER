@@ -1,0 +1,18 @@
+:root { --bg:#f3f6f8; --card:#fff; --ink:#172a3a; --accent:#14616e; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
+main { max-width:720px; margin:auto; padding:24px 16px; }
+input, select, button { font:inherit; padding:8px 10px; border:1px solid #b8c6cf; border-radius:6px; }
+button { background:var(--accent); color:#fff; border-color:var(--accent); cursor:pointer; }
+.quiet { background:none; color:var(--ink); border-color:#b8c6cf; }
+.add, nav, li { display:flex; flex-wrap:wrap; gap:8px; }
+.add input { flex:1 1 150px; }
+nav { margin:24px 0 12px; }
+nav a { color:var(--accent); padding:4px 8px; }
+nav a[aria-current] { border-bottom:3px solid var(--accent); }
+ul { list-style:none; padding:0; }
+li { align-items:center; background:var(--card); padding:12px; margin-bottom:8px; border-left:6px solid #7b8b99; }
+li div { flex:1 1 220px; }
+.interview { border-color:#b7791f; }
+.offer { border-color:#2f855a; }
+.rejected { border-color:#b83280; }

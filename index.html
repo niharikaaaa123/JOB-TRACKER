@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Job tracker</h1>
+    <form class="add" method="post" action="{{ url_for('add') }}">
+      <input name="company" placeholder="Company" aria-label="Company" required>
+      <input name="role" placeholder="Role" aria-label="Role" required>
+      <input type="date" name="applied_on" value="{{ today }}" aria-label="Date applied">
+      <button>Add job</button>
+    </form>
+    <nav>
+      <a href="{{ url_for('index') }}" {% if not selected %}aria-current="page"{% endif %}>All</a>
+      {% for s in statuses %}
+      <a href="{{ url_for('index', status=s) }}" {% if s == selected %}aria-current="page"{% endif %}>{{ s }}</a>
+      {% endfor %}
+    </nav>
+    <ul>
+      {% for job in jobs %}
+      <li class="{{ job.status|lower }}">
+        <div><strong>{{ job.role }}</strong><br>{{ job.company }}, {{ job.applied_on }}</div>
+        <form method="post" action="{{ url_for('update', job_id=job.id) }}">
+          <select name="status" aria-label="Status">
+            {% for s in statuses %}<option {% if s == job.status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+          </select>
+          <button>Save</button>
+        </form>
+        <form method="post" action="{{ url_for('delete', job_id=job.id) }}">
+          <button class="quiet">Delete</button>
+        </form>
+      </li>
+      {% else %}
+      <li>No jobs here yet. Add one above.</li>
+      {% endfor %}
+    </ul>
+  </main>
+</body>
+</html>
