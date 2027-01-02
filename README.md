@@ -15,8 +15,6 @@ A small full stack web app to record job applications and follow their status.
     pip install -r requirements.txt
     python app.py
 
-Open http://127.0.0.1:5000
-
 ## Test it
     python -m pytest
 
